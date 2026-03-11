@@ -14,8 +14,12 @@ export const pool = new Pool({
 });
 
 export async function runMigrations() {
-  const migrationPath = path.join(__dirname, 'migrations', '001_init.sql');
-  const sql = fs.readFileSync(migrationPath, 'utf8');
-  await pool.query(sql);
+  const migrations = ['001_init.sql', '002_indexes.sql', '003_experience_idempotency.sql', '004_projects.sql'];
+  
+  for (const file of migrations) {
+    const migrationPath = path.join(__dirname, 'migrations', file);
+    const sql = fs.readFileSync(migrationPath, 'utf8');
+    await pool.query(sql);
+  }
   console.log('[DB] Migrations applied');
 }

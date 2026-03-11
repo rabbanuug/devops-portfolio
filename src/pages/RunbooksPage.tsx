@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { ArrowLeft, BookMarked, Lock, Globe, ChevronRight } from 'lucide-react';
+import { CodeBlock } from '../components/CodeBlock';
 
 const API = '/api';
 
@@ -17,6 +18,7 @@ interface Post {
   visibility: string;
   read_time: number;
   created_at: string;
+  updated_at: string;
 }
 
 export default function RunbooksPage() {
@@ -51,13 +53,26 @@ export default function RunbooksPage() {
       </div>
       <div className="max-w-3xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold mb-4">{selected.title}</h1>
+        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 mb-8">
+          <span>Created: {new Date(selected.created_at).toLocaleDateString()}</span>
+          {selected.updated_at && selected.updated_at !== selected.created_at && (
+            <span className="text-devops-accent italic">Updated: {new Date(selected.updated_at).toLocaleDateString()}</span>
+          )}
+          <span>{selected.read_time} min read</span>
+        </div>
         <div className="flex flex-wrap gap-2 mb-8">
           {selected.tags.map(tag => (
             <span key={tag} className="px-3 py-1 bg-devops-accent/10 text-devops-accent rounded-full text-xs font-medium">{tag}</span>
           ))}
         </div>
         <div className="prose prose-invert prose-slate prose-code:text-devops-accent prose-headings:text-white prose-a:text-devops-accent max-w-none">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
+          <ReactMarkdown 
+            remarkPlugins={[remarkGfm]} 
+            rehypePlugins={[rehypeHighlight]}
+            components={{
+              code: CodeBlock as any
+            }}
+          >
             {body}
           </ReactMarkdown>
         </div>

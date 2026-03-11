@@ -5,6 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { pool } from '../db/client';
 import { redis, CACHE_TTL, invalidatePostsCache, setCacheWithJitter } from '../utils/redis';
 import { requireAuth } from '../middleware/auth';
+import { optimizeImage } from '../utils/image';
 
 const router = Router();
 
@@ -40,7 +41,7 @@ router.get('/', async (req: Request, res: Response) => {
   if (cached) return res.json(JSON.parse(cached));
 
   const { rows } = await pool.query(
-    `SELECT id, title, slug, excerpt, cover_image, tags, type, visibility, read_time, created_at
+    `SELECT id, title, slug, excerpt, cover_image, tags, type, visibility, read_time, created_at, updated_at
      FROM posts WHERE type = $1 AND visibility = 'public'
      ORDER BY created_at DESC`,
     [type]
@@ -54,7 +55,7 @@ router.get('/', async (req: Request, res: Response) => {
 router.get('/all', requireAuth, async (req: Request, res: Response) => {
   const type = req.query.type as string || 'blog';
   const { rows } = await pool.query(
-    `SELECT id, title, slug, excerpt, cover_image, tags, type, visibility, read_time, created_at
+    `SELECT id, title, slug, excerpt, cover_image, tags, type, visibility, read_time, created_at, updated_at
      FROM posts WHERE type = $1 ORDER BY created_at DESC`,
     [type]
   );
@@ -80,10 +81,31 @@ router.get('/:slug', async (req: Request, res: Response) => {
   res.json(rows[0]);
 });
 
+// POST /api/posts/preview (admin preview, structurally mirrors full object)
+router.post('/preview', requireAuth, async (req: Request, res: Response) => {
+  const { title, body, type } = req.body;
+
+  if (!body) {
+    return res.status(400).json({ error: 'body is required' });
+  }
+
+  // Return structured preview data
+  res.json({
+    title: title || 'Untitled',
+    body,
+    type,
+    preview: true,
+  });
+});
+
 // POST /api/posts (admin: create post)
 router.post('/', requireAuth, upload.single('cover_image'), async (req: Request, res: Response) => {
   const { title, slug, excerpt, body, tags, type = 'blog', visibility = 'public' } = req.body;
-  const cover_image = req.file?.filename || null;
+  let cover_image = req.file?.filename || null;
+  if (cover_image) {
+    cover_image = await optimizeImage(cover_image);
+  }
+
   const read_time = calcReadTime(body || '');
   const tagsArr = typeof tags === 'string' ? JSON.parse(tags) : (tags || []);
 
@@ -107,7 +129,10 @@ router.put('/:id', requireAuth, upload.single('cover_image'), async (req: Reques
   const existing = await pool.query('SELECT * FROM posts WHERE id = $1', [id]);
   if (!existing.rows.length) return res.status(404).json({ error: 'Post not found' });
 
-  const cover_image = req.file?.filename || existing.rows[0].cover_image;
+  let cover_image = req.file?.filename || existing.rows[0].cover_image;
+  if (req.file) {
+    cover_image = await optimizeImage(req.file.filename);
+  }
 
   const { rows } = await pool.query(
     `UPDATE posts SET

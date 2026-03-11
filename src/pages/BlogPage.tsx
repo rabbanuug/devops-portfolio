@@ -15,6 +15,7 @@ interface Post {
   type: string;
   read_time: number;
   created_at: string;
+  updated_at: string;
 }
 
 export default function BlogPage() {
@@ -128,8 +129,11 @@ export default function BlogPage() {
                       />
                     )}
                     <div className="p-6">
-                      <div className="flex items-center gap-3 text-xs text-slate-500 mb-3">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mb-3">
                         <span className="flex items-center gap-1"><Calendar size={11} />{new Date(post.created_at).toLocaleDateString()}</span>
+                        {post.updated_at && post.updated_at !== post.created_at && (
+                          <span className="flex items-center gap-1 text-devops-accent/80 italic"><Clock size={11} />Updated: {new Date(post.updated_at).toLocaleDateString()}</span>
+                        )}
                         <span className="flex items-center gap-1"><Clock size={11} />{post.read_time} min read</span>
                       </div>
                       <h2 className="text-lg font-bold mb-2 group-hover:text-devops-accent transition-colors leading-snug">

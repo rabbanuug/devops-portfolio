@@ -29,13 +29,30 @@ router.post('/login', async (req: Request, res: Response) => {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
+  // FIX: SEC-004 — embed tokenVersion to invalidate active sessions if needed
+  const tokenVersion = parseInt(process.env.TOKEN_VERSION || '1', 10);
   const token = jwt.sign(
-    { admin: true },
+    { admin: true, tokenVersion },
     process.env.JWT_SECRET || 'change-this-secret',
-    { expiresIn: '24h' }
+    { expiresIn: '8h' } // FIX: SEC-003 — Enforce 8 hour expiry
   );
 
-  res.json({ token, expiresIn: '24h' });
+  // FIX: SEC-001 — issue httpOnly cookie instead of returning raw token (XSS protection)
+  res.cookie('admin_token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    maxAge: 8 * 60 * 60 * 1000, // 8 hours
+    path: '/',
+  });
+
+  res.json({ success: true, expiresIn: '8h' });
+});
+
+// FIX: SEC-001 — logout route to clear the cookie
+router.post('/logout', (req: Request, res: Response) => {
+  res.clearCookie('admin_token', { path: '/' });
+  res.json({ success: true });
 });
 
 export default router;

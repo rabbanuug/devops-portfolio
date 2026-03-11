@@ -41,9 +41,16 @@ router.post('/', requireAuth, async (req: Request, res: Response) => {
   const { company, role, period, description, achievements, technologies, sort_order } = req.body;
   const { rows } = await pool.query(
     `INSERT INTO experience (company, role, period, description, achievements, technologies, sort_order)
-     VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
+     VALUES ($1,$2,$3,$4,$5,$6,$7)
+     ON CONFLICT (company, role, period) DO NOTHING
+     RETURNING *`,
     [company, role, period, description, achievements || [], technologies || [], sort_order ?? 0]
   );
+  
+  if (!rows.length) {
+    return res.status(409).json({ error: 'Experience entry already exists' });
+  }
+  
   await redis.del('experience:list');
   res.status(201).json(rows[0]);
 });

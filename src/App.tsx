@@ -11,6 +11,7 @@ import {
   BookMarked, Sparkles, CheckCircle2, Circle, Wrench, Hash, Send, Eye
 } from 'lucide-react';
 import * as si from 'simple-icons';
+import { ThemeToggle } from './components/ThemeToggle';
 
 // Personal info
 const personalInfo = {
@@ -91,7 +92,7 @@ const philosophy = [
   {
     title: 'Observability First',
     description: 'You can\'t fix what you can\'t see. Invest early in logging, metrics, and tracing.',
-    icon: EyeIcon,
+    icon: Eye,
   },
   {
     title: 'Fail Fast, Recover Faster',
@@ -395,7 +396,7 @@ function TerminalBootLoader({ onComplete }: { onComplete: () => void }) {
       case 'success': return 'text-devops-success';
       case 'warning': return 'text-devops-orange';
       case 'error': return 'text-red-500';
-      default: return 'text-slate-400';
+      default: return 'text-slate-600 dark:text-slate-400';
     }
   };
 
@@ -405,15 +406,15 @@ function TerminalBootLoader({ onComplete }: { onComplete: () => void }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 bg-devops-bg flex items-center justify-center"
+        className="fixed inset-0 z-50 bg-slate-50 dark:bg-devops-bg flex items-center justify-center"
       >
         <div className="w-full max-w-2xl mx-4">
-          <div className="bg-slate-900 rounded-lg overflow-hidden border border-slate-700 terminal-glow">
-            <div className="bg-slate-800 px-4 py-2 flex items-center gap-2">
+          <div className="bg-white dark:bg-slate-900 rounded-lg overflow-hidden border border-slate-300 dark:border-slate-700 terminal-glow">
+            <div className="bg-slate-100 dark:bg-slate-800 px-4 py-2 flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-red-500" />
               <div className="w-3 h-3 rounded-full bg-yellow-500" />
               <div className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="ml-4 text-slate-400 text-sm font-mono">bootSequence.sh</span>
+              <span className="ml-4 text-slate-600 dark:text-slate-400 text-sm font-mono">bootSequence.sh</span>
             </div>
             <div className="p-6 font-mono text-sm min-h-[400px] max-h-[80vh] overflow-y-auto">
               {lines.map((line, index) => (
@@ -446,7 +447,7 @@ function TerminalComponent() {
 
   const terminalLines: TerminalLine[] = [
     { prefix: 'user@devops:~$', text: 'whoami', color: 'text-devops-success' },
-    { prefix: '', text: `${personalInfo.title}`, color: 'text-white' },
+    { prefix: '', text: `${personalInfo.title}`, color: 'text-slate-900 dark:text-white' },
     { prefix: 'user@devops:~$', text: 'cat skills.txt', color: 'text-devops-success' },
     { prefix: '', text: '> Cloud Infrastructure', color: 'text-devops-accent' },
     { prefix: '', text: '> Container Orchestration', color: 'text-devops-accent' },
@@ -475,12 +476,12 @@ function TerminalComponent() {
   }, [currentLine, terminalLines.length]);
 
   return (
-    <div className="bg-slate-900 rounded-lg overflow-hidden terminal-glow border border-slate-700">
-      <div className="bg-slate-800 px-4 py-2 flex items-center gap-2">
+    <div className="bg-white dark:bg-slate-900 rounded-lg overflow-hidden terminal-glow border border-slate-300 dark:border-slate-700">
+      <div className="bg-slate-100 dark:bg-slate-800 px-4 py-2 flex items-center gap-2">
         <div className="w-3 h-3 rounded-full bg-red-500" />
         <div className="w-3 h-3 rounded-full bg-yellow-500" />
         <div className="w-3 h-3 rounded-full bg-green-500" />
-        <span className="ml-4 text-slate-400 text-sm font-mono">bash — 80×24</span>
+        <span className="ml-4 text-slate-600 dark:text-slate-400 text-sm font-mono">bash — 80×24</span>
       </div>
       <div className="p-4 min-h-[280px] font-mono text-sm">
         {lines.map((line, index) => (
@@ -540,7 +541,7 @@ function Navigation() {
         <div className="flex items-center justify-between">
           <a href="#" className="flex items-center gap-2 text-devops-accent font-mono text-xl font-bold">
             <Terminal size={24} />
-            <span className="hidden sm:inline">DevOps<span className="text-white">.engineer</span></span>
+            <span className="hidden sm:inline">DevOps<span className="text-slate-900 dark:text-white">.engineer</span></span>
           </a>
 
           <div className="hidden lg:flex items-center gap-4">
@@ -549,7 +550,7 @@ function Navigation() {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className="text-slate-300 hover:text-devops-accent transition-colors text-sm font-medium"
+                  className="text-slate-700 dark:text-slate-300 hover:text-devops-accent transition-colors text-sm font-medium"
                 >
                   {item.name}
                 </Link>
@@ -557,7 +558,7 @@ function Navigation() {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-slate-300 hover:text-devops-accent transition-colors text-sm font-medium"
+                  className="text-slate-700 dark:text-slate-300 hover:text-devops-accent transition-colors text-sm font-medium"
                 >
                   {item.name}
                 </a>
@@ -566,7 +567,7 @@ function Navigation() {
             <div className="flex items-center gap-3">
               <a
                 href={personalInfo.resumeUrl}
-                className="border border-slate-600 text-slate-300 px-3 py-1.5 rounded-lg text-sm hover:border-devops-accent hover:text-devops-accent transition-colors flex items-center gap-2"
+                className="border border-slate-600 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm hover:border-devops-accent hover:text-devops-accent transition-colors flex items-center gap-2"
               >
                 <Download size={14} />
                 Resume
@@ -577,15 +578,19 @@ function Navigation() {
               >
                 Hire Me
               </a>
+              <ThemeToggle />
             </div>
           </div>
 
-          <button
-            className="lg:hidden text-white"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="lg:hidden flex items-center gap-4">
+            <ThemeToggle />
+            <button
+              className="text-slate-800 dark:text-slate-900 dark:text-white"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
@@ -601,7 +606,7 @@ function Navigation() {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="block py-2 text-slate-300 hover:text-devops-accent"
+                  className="block py-2 text-slate-700 dark:text-slate-300 hover:text-devops-accent"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.name}
@@ -610,7 +615,7 @@ function Navigation() {
               <div className="flex gap-3 mt-4">
                 <a
                   href={personalInfo.resumeUrl}
-                  className="flex-1 border border-slate-600 text-center text-slate-300 px-4 py-2 rounded-lg text-sm"
+                  className="flex-1 border border-slate-600 text-center text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg text-sm"
                 >
                   <Download size={14} className="inline mr-2" />
                   Resume
@@ -647,11 +652,11 @@ function Hero() {
                 <span className="w-1.5 h-1.5 rounded-full bg-devops-success animate-pulse" />
                 {personalInfo.availability}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-800 text-slate-400 rounded-full text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full text-xs">
                 <MapPin size={12} />
                 {personalInfo.location}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-800 text-slate-400 rounded-full text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full text-xs">
                 <Clock size={12} />
                 {personalInfo.timezone}
               </span>
@@ -660,7 +665,7 @@ function Hero() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
               Hi, I'm <span className="gradient-text">{personalInfo.name}</span>
             </h1>
-            <p className="text-xl text-slate-400 mb-6 max-w-xl">
+            <p className="text-xl text-slate-600 dark:text-slate-400 mb-6 max-w-xl">
               {personalInfo.tagline}
             </p>
 
@@ -681,13 +686,13 @@ function Hero() {
             </div>
 
             <div className="flex items-center gap-4">
-              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors">
+              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:text-white transition-colors">
                 <Github size={24} />
               </a>
-              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors">
+              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:text-white transition-colors">
                 <Linkedin size={24} />
               </a>
-              <a href={`mailto:${personalInfo.email}`} className="text-slate-400 hover:text-white transition-colors">
+              <a href={`mailto:${personalInfo.email}`} className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:text-white transition-colors">
                 <Mail size={24} />
               </a>
             </div>
@@ -720,7 +725,7 @@ function Philosophy() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             DevOps <span className="gradient-text">Philosophy</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Core principles that guide my approach to building and operating reliable systems.
           </p>
         </motion.div>
@@ -733,13 +738,13 @@ function Philosophy() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-slate-800/50 rounded-xl p-6 border border-slate-700 hover:border-devops-accent/50 transition-colors group"
+              className="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-300 dark:border-slate-700 hover:border-devops-accent/50 transition-colors group"
             >
               <div className="p-3 bg-devops-accent/10 rounded-lg inline-block mb-4 group-hover:bg-devops-accent/20 transition-colors">
                 <item.icon className="text-devops-accent" size={24} />
               </div>
               <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-              <p className="text-slate-400 text-sm">{item.description}</p>
+              <p className="text-slate-600 dark:text-slate-400 text-sm">{item.description}</p>
             </motion.div>
           ))}
         </div>
@@ -751,7 +756,7 @@ function Philosophy() {
 // Skills section — brand icon badges
 function Skills() {
   return (
-    <section id="skills" className="py-20 bg-slate-900/50">
+    <section id="skills" className="py-20 bg-white dark:bg-slate-900/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -762,7 +767,7 @@ function Skills() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Technical <span className="gradient-text">Skills</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             A comprehensive toolkit built over years of working with cloud-native technologies.
           </p>
         </motion.div>
@@ -775,7 +780,7 @@ function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-slate-800/50 rounded-xl p-6 border border-slate-700 hover:border-devops-accent/50 transition-colors"
+              className="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-300 dark:border-slate-700 hover:border-devops-accent/50 transition-colors"
             >
               <div className="flex items-center gap-3 mb-5">
                 <div className="p-2 bg-devops-accent/10 rounded-lg">
@@ -786,12 +791,12 @@ function Skills() {
               <div className="grid grid-cols-2 gap-3">
                 {category.skills.map((skill) => (
                   <div key={skill.name}
-                    className="flex items-center gap-2.5 p-2.5 bg-slate-900/60 rounded-lg border border-slate-700/50 hover:border-devops-accent/30 transition-colors group"
+                    className="flex items-center gap-2.5 p-2.5 bg-white dark:bg-slate-900/60 rounded-lg border border-slate-300 dark:border-slate-700/50 hover:border-devops-accent/30 transition-colors group"
                   >
                     <div className="w-6 h-6 flex-shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">
                       <SimpleIcon slug={skill.slug} size={24} title={skill.name} />
                     </div>
-                    <span className="text-sm text-slate-300 truncate">{skill.name}</span>
+                    <span className="text-sm text-slate-700 dark:text-slate-300 truncate">{skill.name}</span>
                   </div>
                 ))}
               </div>
@@ -817,7 +822,7 @@ function Experience() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Work <span className="gradient-text">Experience</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Building and scaling infrastructure across multiple organizations.
           </p>
         </motion.div>
@@ -836,17 +841,17 @@ function Experience() {
                 className={`relative flex flex-col md:flex-row gap-8 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
               >
                 <div className="md:w-1/2">
-                  <div className={`bg-slate-800/50 rounded-xl p-6 border border-slate-700 hover:border-devops-accent/50 transition-colors ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                  <div className={`bg-slate-100 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-300 dark:border-slate-700 hover:border-devops-accent/50 transition-colors ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
                     <div className="flex items-center gap-2 text-devops-accent mb-2 justify-start">
                       <Briefcase size={18} />
                       <span className="font-semibold">{exp.role}</span>
                     </div>
-                    <h3 className="text-xl font-bold text-white mb-1">{exp.company}</h3>
-                    <p className="text-slate-400 text-sm mb-4">{exp.period}</p>
-                    <p className="text-slate-300 mb-4">{exp.description}</p>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{exp.company}</h3>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">{exp.period}</p>
+                    <p className="text-slate-700 dark:text-slate-300 mb-4">{exp.description}</p>
                     <ul className="space-y-2 mb-4">
                       {exp.achievements.map((achievement, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-slate-400">
+                        <li key={i} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
                           <ChevronRight size={16} className="text-devops-success flex-shrink-0 mt-0.5" />
                           <span>{achievement}</span>
                         </li>
@@ -873,129 +878,61 @@ function Experience() {
   );
 }
 
-// Enhanced Project card with STAR method
-function ProjectCard({ project, index }: { project: typeof projects[0], index: number }) {
-  const [expanded, setExpanded] = useState(false);
-
+// Enhanced Project card
+function ProjectCard({ project, index }: { project: any, index: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
-      className="bg-slate-800/50 rounded-xl overflow-hidden border border-slate-700 hover:border-devops-accent/50 transition-all duration-300 group"
+      className="bg-slate-100 dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-300 dark:border-slate-700 hover:border-devops-accent/50 transition-all duration-300 group flex flex-col"
     >
-      <div className="p-6">
+      {project.cover_image ? (
+        <img src={`/api/uploads/${project.cover_image}`} alt={project.title} className="w-full h-48 object-cover" />
+      ) : (
+        <div className="w-full h-48 bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+          <Code className="text-slate-400" size={48} />
+        </div>
+      )}
+      <div className="p-6 flex-1 flex flex-col">
         <div className="flex items-start justify-between mb-4">
           <div>
-            <span className="text-xs font-mono text-devops-accent mb-2 inline-block">
-              {project.category}
-            </span>
             <h3 className="text-xl font-bold group-hover:text-devops-accent transition-colors">
-              {project.name}
+              {project.title}
             </h3>
           </div>
           <div className="flex gap-2">
-            <button
-              onClick={() => setExpanded(!expanded)}
-              className="p-2 bg-slate-700/50 rounded-lg hover:bg-devops-accent/20 transition-colors"
-            >
-              <FileText size={20} />
-            </button>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 bg-slate-700/50 rounded-lg hover:bg-devops-accent/20 transition-colors"
-            >
-              <Github size={20} />
-            </a>
+            {project.github_url && (
+              <a
+                href={project.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 bg-white dark:bg-slate-700/50 rounded-lg shadow-sm hover:text-devops-accent transition-colors"
+                title="GitHub Repository"
+              >
+                <Github size={18} />
+              </a>
+            )}
+            {project.demo_url && (
+              <a
+                href={project.demo_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 bg-white dark:bg-slate-700/50 rounded-lg shadow-sm hover:text-devops-accent transition-colors"
+                title="Live Demo"
+              >
+                <ExternalLink size={18} />
+              </a>
+            )}
           </div>
         </div>
 
-        <p className="text-slate-400 text-sm mb-4">{project.description}</p>
+        <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-1">{project.description}</p>
 
-        {/* Metrics */}
-        <div className="grid grid-cols-3 gap-4 mb-4">
-          {project.metrics.map((metric) => (
-            <div key={metric.label} className="text-center">
-              <div className="text-lg font-bold text-devops-accent">{metric.value}</div>
-              <div className="text-xs text-slate-500">{metric.label}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* STAR Method Expansion */}
-        <AnimatePresence>
-          {expanded && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden"
-            >
-              <div className="pt-4 border-t border-slate-700 space-y-3">
-                <div>
-                  <h4 className="text-xs font-semibold text-devops-purple mb-1">SITUATION</h4>
-                  <p className="text-xs text-slate-400">{project.situation}</p>
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-devops-accent mb-1">TASK</h4>
-                  <p className="text-xs text-slate-400">{project.task}</p>
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-devops-success mb-1">ACTION</h4>
-                  <p className="text-xs text-slate-400">{project.action}</p>
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-devops-orange mb-1">RESULT</h4>
-                  <p className="text-xs text-slate-400">{project.result}</p>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Architecture diagram */}
-        <div className="architecture-diagram rounded-lg p-4 mb-4 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-devops-accent/5 to-devops-purple/5" />
-          <div className="relative flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
-            <span className="flex items-center gap-1">
-              <Layers3 size={12} className="text-devops-accent" />
-              Pipeline Flow
-            </span>
-            <button
-              onClick={() => setExpanded(!expanded)}
-              className="text-devops-accent hover:underline"
-            >
-              {expanded ? 'Hide' : 'Show'} Details
-            </button>
-          </div>
-          <svg className="w-full h-8" viewBox="0 0 200 24">
-            <defs>
-              <linearGradient id={`grad-${project.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#38bdf8" />
-                <stop offset="50%" stopColor="#a78bfa" />
-                <stop offset="100%" stopColor="#4ade80" />
-              </linearGradient>
-            </defs>
-            <circle cx="16" cy="12" r="6" fill="#38bdf8" />
-            <circle cx="52" cy="12" r="6" fill="#60a5fa" />
-            <circle cx="88" cy="12" r="6" fill="#a78bfa" />
-            <circle cx="124" cy="12" r="6" fill="#c084fc" />
-            <circle cx="160" cy="12" r="6" fill="#4ade80" />
-            <circle cx="184" cy="12" r="4" fill="#4ade80" />
-            <line x1="22" y1="12" x2="46" y2="12" stroke={`url(#grad-${project.id})`} strokeWidth="2" strokeDasharray="3" className="pipeline-animated" />
-            <line x1="58" y1="12" x2="82" y2="12" stroke={`url(#grad-${project.id})`} strokeWidth="2" strokeDasharray="3" className="pipeline-animated" />
-            <line x1="94" y1="12" x2="118" y2="12" stroke={`url(#grad-${project.id})`} strokeWidth="2" strokeDasharray="3" className="pipeline-animated" />
-            <line x1="130" y1="12" x2="154" y2="12" stroke={`url(#grad-${project.id})`} strokeWidth="2" strokeDasharray="3" className="pipeline-animated" />
-            <line x1="166" y1="12" x2="178" y2="12" stroke={`url(#grad-${project.id})`} strokeWidth="2" strokeDasharray="3" className="pipeline-animated" />
-          </svg>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.map((tech) => (
-            <span key={tech} className="px-2 py-1 bg-slate-700/30 rounded text-xs text-slate-400">
+        <div className="flex flex-wrap gap-2 mt-auto">
+          {(project.tags || []).map((tech: string) => (
+            <span key={tech} className="px-2 py-1 bg-slate-200 dark:bg-slate-700/50 rounded text-xs font-mono text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600">
               {tech}
             </span>
           ))}
@@ -1007,15 +944,19 @@ function ProjectCard({ project, index }: { project: typeof projects[0], index: n
 
 // Projects section
 function Projects() {
-  const [filter, setFilter] = useState('All');
-  const categories = ['All', 'Infrastructure', 'Automation', 'IaC', 'Monitoring', 'Security', 'Architecture'];
+  const [apiProjects, setApiProjects] = useState<any[]>([]);
 
-  const filteredProjects = filter === 'All'
-    ? projects
-    : projects.filter(p => p.category === filter);
+  useEffect(() => {
+    fetch('/api/projects')
+      .then(res => res.ok ? res.json() : [])
+      .then(data => setApiProjects(Array.isArray(data) ? data : []))
+      .catch(() => setApiProjects([]));
+  }, []);
+
+  if (apiProjects.length === 0) return null;
 
   return (
-    <section id="projects" className="py-20 bg-slate-900/50">
+    <section id="projects" className="py-20 bg-white dark:bg-slate-900/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -1026,29 +967,13 @@ function Projects() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Featured <span className="gradient-text">Projects</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Real-world solutions demonstrating infrastructure automation, cloud architecture, and DevOps best practices.
           </p>
         </motion.div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setFilter(category)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                filter === category
-                  ? 'bg-devops-accent text-slate-900'
-                  : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, index) => (
+          {apiProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
@@ -1071,7 +996,7 @@ function Homelab() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Home<span className="gradient-text">Lab</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             A personal infrastructure for learning, testing, and experimenting with emerging technologies.
           </p>
         </motion.div>
@@ -1082,7 +1007,7 @@ function Homelab() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-slate-800/50 rounded-xl p-6 border border-slate-700"
+            className="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-300 dark:border-slate-700"
           >
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <ServerIcon className="text-devops-accent" size={20} />
@@ -1090,7 +1015,7 @@ function Homelab() {
             </h3>
             <div className="grid grid-cols-2 gap-4">
               {homelab.specs.map((spec) => (
-                <div key={spec.label} className="bg-slate-900/50 rounded-lg p-3">
+                <div key={spec.label} className="bg-white dark:bg-slate-900/50 rounded-lg p-3">
                   <div className="text-xs text-slate-500 mb-1">{spec.label}</div>
                   <div className="text-sm font-medium">{spec.value}</div>
                 </div>
@@ -1151,7 +1076,7 @@ function Homelab() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-slate-800/50 rounded-xl p-6 border border-slate-700"
+            className="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-300 dark:border-slate-700"
           >
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <CheckCircle2 className="text-devops-success" size={20} />
@@ -1159,7 +1084,7 @@ function Homelab() {
             </h3>
             <div className="space-y-3">
               {homelab.services.map((service) => (
-                <div key={service.name} className="flex items-center justify-between p-3 bg-slate-900/50 rounded-lg">
+                <div key={service.name} className="flex items-center justify-between p-3 bg-white dark:bg-slate-900/50 rounded-lg">
                   <div className="flex items-center gap-3">
                     <service.icon size={18} className="text-devops-accent" />
                     <span className="text-sm">{service.name}</span>
@@ -1172,7 +1097,7 @@ function Homelab() {
               ))}
             </div>
 
-            <p className="mt-6 text-sm text-slate-400">
+            <p className="mt-6 text-sm text-slate-600 dark:text-slate-400">
               {homelab.description}
             </p>
           </motion.div>
@@ -1185,7 +1110,7 @@ function Homelab() {
 // Blog section — links to /blog page
 function Blog() {
   return (
-    <section id="blog" className="py-20 bg-slate-900/50">
+    <section id="blog" className="py-20 bg-white dark:bg-slate-900/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -1196,7 +1121,7 @@ function Blog() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Latest <span className="gradient-text">Posts</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Technical articles on DevOps, cloud architecture, and infrastructure engineering.
           </p>
         </motion.div>
@@ -1209,7 +1134,7 @@ function Blog() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-slate-800/50 rounded-xl p-6 border border-slate-700 hover:border-devops-accent/50 transition-colors group"
+              className="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-6 border border-slate-300 dark:border-slate-700 hover:border-devops-accent/50 transition-colors group"
             >
               <Link to={`/blog/${post.slug}`} className="block">
                 <div className="flex items-center gap-2 text-xs text-slate-500 mb-3">
@@ -1220,10 +1145,10 @@ function Blog() {
                 <h3 className="text-lg font-semibold mb-2 group-hover:text-devops-accent transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-sm text-slate-400 mb-4">{post.excerpt}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">{post.excerpt}</p>
                 <div className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
-                    <span key={tag} className="px-2 py-1 bg-slate-700/30 rounded text-xs text-slate-400">
+                    <span key={tag} className="px-2 py-1 bg-slate-700/30 rounded text-xs text-slate-600 dark:text-slate-400">
                       {tag}
                     </span>
                   ))}
@@ -1259,7 +1184,7 @@ function Certifications() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Certifications &amp; <span className="gradient-text">Badges</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Industry-recognized credentials validating cloud and DevOps expertise.
           </p>
         </motion.div>
@@ -1272,9 +1197,9 @@ function Certifications() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-slate-800/50 rounded-xl p-4 border border-slate-700 hover:border-devops-accent/50 transition-colors text-center group cursor-pointer"
+              className="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-300 dark:border-slate-700 hover:border-devops-accent/50 transition-colors text-center group cursor-pointer"
             >
-              <div className="w-16 h-16 mx-auto mb-3 bg-slate-900 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform p-3">
+              <div className="w-16 h-16 mx-auto mb-3 bg-white dark:bg-slate-900 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform p-3">
                 <SimpleIcon slug={cert.badgeSlug} size={36} title={cert.issuer} />
               </div>
               <h3 className="text-sm font-semibold mb-1 line-clamp-2">{cert.name}</h3>
@@ -1307,7 +1232,7 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-slate-900/50">
+    <section id="contact" className="py-20 bg-white dark:bg-slate-900/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -1318,7 +1243,7 @@ function Contact() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Get In <span className="gradient-text">Touch</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Ready to discuss your next project or opportunity? Let's connect.
           </p>
         </motion.div>
@@ -1337,9 +1262,9 @@ function Contact() {
                 <div>
                   <h3 className="font-semibold mb-1">Email</h3>
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-400 font-mono">{personalInfo.email}</span>
+                    <span className="text-slate-600 dark:text-slate-400 font-mono">{personalInfo.email}</span>
                     <button onClick={copyEmail} className="p-1 hover:bg-slate-700 rounded transition-colors" title="Copy email">
-                      {copied ? <Check size={16} className="text-devops-success" /> : <Copy size={16} className="text-slate-400" />}
+                      {copied ? <Check size={16} className="text-devops-success" /> : <Copy size={16} className="text-slate-600 dark:text-slate-400" />}
                     </button>
                   </div>
                 </div>
@@ -1351,7 +1276,7 @@ function Contact() {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Location</h3>
-                  <p className="text-slate-400">{personalInfo.location}</p>
+                  <p className="text-slate-600 dark:text-slate-400">{personalInfo.location}</p>
                 </div>
               </div>
 
@@ -1368,13 +1293,13 @@ function Contact() {
               <div className="pt-4">
                 <h3 className="font-semibold mb-4">Connect</h3>
                 <div className="flex gap-4">
-                  <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="p-3 bg-slate-800 rounded-lg hover:bg-devops-accent/20 transition-colors">
+                  <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-devops-accent/20 transition-colors">
                     <Github size={24} />
                   </a>
-                  <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="p-3 bg-slate-800 rounded-lg hover:bg-devops-accent/20 transition-colors">
+                  <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-devops-accent/20 transition-colors">
                     <Linkedin size={24} />
                   </a>
-                  <a href={`mailto:${personalInfo.email}`} className="p-3 bg-slate-800 rounded-lg hover:bg-devops-accent/20 transition-colors">
+                  <a href={`mailto:${personalInfo.email}`} className="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-devops-accent/20 transition-colors">
                     <Mail size={24} />
                   </a>
                 </div>
@@ -1390,15 +1315,15 @@ function Contact() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
-                <input type="text" id="name" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-devops-accent transition-colors" placeholder="Your name" />
+                <input type="text" id="name" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-devops-accent transition-colors" placeholder="Your name" />
               </div>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
-                <input type="email" id="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-devops-accent transition-colors" placeholder="your@email.com" />
+                <input type="email" id="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-devops-accent transition-colors" placeholder="your@email.com" />
               </div>
               <div>
                 <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
-                <textarea id="message" required rows={5} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:border-devops-accent transition-colors resize-none" placeholder="Tell me about your project..." />
+                <textarea id="message" required rows={5} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-devops-accent transition-colors resize-none" placeholder="Tell me about your project..." />
               </div>
               <button type="submit" className="w-full bg-devops-accent text-slate-900 py-3 rounded-lg font-semibold hover:bg-devops-accent/90 transition-colors flex items-center justify-center gap-2">
                 {submitted ? (<><Check size={20} /> Message Sent!</>) : (<><Send size={20} /> Send Message</>)}
@@ -1421,10 +1346,10 @@ function Footer() {
   }, []);
 
   return (
-    <footer className="py-8 border-t border-slate-800">
+    <footer className="py-8 border-t border-slate-200 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-slate-400">
+          <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
             <Terminal size={20} />
             <span className="font-mono">{personalInfo.name}.dev</span>
           </div>
@@ -1468,7 +1393,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-devops-bg">
+    <div className="min-h-screen bg-slate-50 dark:bg-devops-bg">
       <AnimatePresence>
         {showBootLoader && <TerminalBootLoader onComplete={handleBootComplete} />}
       </AnimatePresence>

@@ -1,14 +1,9 @@
--- Migration: 002_indexes.sql
--- PERF: Add missing indexes for high-traffic fast queries
+-- P-002: Add missing indexes for high-traffic queries
 
--- Index for main public blog/runbook list query
-CREATE INDEX IF NOT EXISTS idx_posts_type_visibility_created_at
-ON posts (type, visibility, created_at DESC);
+-- Index for blog and runbook listing queries:
+-- SELECT ... FROM posts WHERE type = $1 AND visibility = 'public' ORDER BY created_at DESC
+CREATE INDEX IF NOT EXISTS idx_posts_type_visibility ON posts (type, visibility);
 
--- Index for experience ordering
-CREATE INDEX IF NOT EXISTS idx_experience_sort_order
-ON experience (sort_order ASC);
-
--- Index for certifications ordering
-CREATE INDEX IF NOT EXISTS idx_certifications_sort_order
-ON certifications (sort_order ASC);
+-- Index for timeline ordering of experience:
+-- SELECT * FROM experience ORDER BY sort_order ASC
+CREATE INDEX IF NOT EXISTS idx_experience_sort_order ON experience (sort_order);
