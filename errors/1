@@ -1,0 +1,189 @@
+root@code:~/projects/devops-portfolio# docker compose logs api
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+devops-portfolio-api  | [Redis] Connected
+devops-portfolio-api  | [API] Startup failed: Error: ENOENT: no such file or directory, open '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  |     at Object.readFileSync (node:fs:448:20)
+devops-portfolio-api  |     at runMigrations (/app/dist/db/client.js:23:30)
+devops-portfolio-api  |     at start (/app/dist/index.js:33:42)
+devops-portfolio-api  |     at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+devops-portfolio-api  |   errno: -2,
+devops-portfolio-api  |   code: 'ENOENT',
+devops-portfolio-api  |   syscall: 'open',
+devops-portfolio-api  |   path: '/app/dist/db/migrations/001_init.sql'
+devops-portfolio-api  | }
+root@code:~/projects/devops-portfolio# 
